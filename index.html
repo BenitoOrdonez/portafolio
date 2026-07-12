@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESARROLLO DE WEBS // PORTFOLIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Fundamentos de Estilo Editorial --- */
+        :root {
+            --bg-base: #f4f3ef;         /* Fondo lino de alta gama */
+            --bg-card: #fdfcf9;         /* Blanco pergamino superficial */
+            --text-main: #1c1d1f;       /* Ónix mate */
+            --text-muted: #72757a;      /* Gris piedra */
+            --accent-ochre: #a67c52;    /* Ocre satinado */
+            --font-editorial: 'Cinzel', serif;
+            --font-clean: 'Plus Jakarta Sans', sans-serif;
+            --transition-fluid: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-clean);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* --- Lienzo de Iluminación Orgánica Pasiva --- */
+        #ambient-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Sidebar de Autor (Manifiesto del Desarrollador) --- */
+        .sidebar-manifesto {
+            width: 420px;
+            height: 100%;
+            background-color: var(--bg-card);
+            border-right: 1px solid rgba(28, 29, 31, 0.06);
+            padding: 80px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-meta {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .manifesto-body {
+            margin-top: -40px;
+        }
+
+        .manifesto-title {
+            font-family: var(--font-editorial);
+            font-size: 2.4rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .manifesto-text {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .brand-footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* --- Rejilla Kinética Horizontal --- */
+        .kinetic-viewport {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            position: relative;
+            z-index: 10;
+            background-color: var(--bg-base);
+        }
+
+        .kinetic-column {
+            flex: 1;
+            height: 100%;
+            border-right: 1px solid rgba(28, 29, 31, 0.06);
+            padding: 80px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background-color: transparent;
+            transition: var(--transition-fluid);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Comportamiento de Expansión Estructural */
+        .kinetic-column:hover {
+            flex: 3.5;
+            background-color: var(--bg-card);
+            box-shadow: 30px 0 60px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Numeración Monumental */
+        .column-id {
+            font-family: var(--font-editorial);
+            font-size: 1.8rem;
+            color: var(--text-main);
+            opacity: 0.3;
+            transition: var(--transition-fluid);
+        }
+        .kinetic-column:hover .column-id {
+            opacity: 1;
+            color: var(--accent-ochre);
+            transform: scale(1.1) translateX(5px);
+        }
+
+        /* Contenedor Intermedio de Textos */
+        .column-content {
+            margin-top: auto;
+            margin-bottom: 40px;
+            transform: translateY(60px);
+            transition: var(--transition-fluid);
+        }
+        .kinetic-column:hover .column-content {
+            transform: translateY(0);
+        }
+
+        .column-title {
+            font-family: var(--font-editorial);
+            font-size: 1.5rem;
+            font-weight: 400;
+            white-space: nowrap;
+            margin-bottom: 15px;
+            transition: var(--transition-fluid);
+        }
+        /* Rotación sutil para el estado colapsado inicial */
+        .kinetic-column:not(:hover) .column-title {
+            transform: rotate(-90deg) translate(-30px, -20px);
+            transform-origin: left bottom;
+            font-size: 1.3rem;
+            opacity: 0.7;
+        }
+
+        .column-description {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            opacity: 0;
+            max-width: 420px;
+            transition: opacity 0.5s ease 0.2s;
+        }
+        .kinetic-column:hover .column-description {
+            opacity: 1;
+        }
+
+        /* Enlaces de Ejecución de Obras */
+        .column-action-btn {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-fluid);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+        .kinetic-column:hover .column-action-btn {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+        .column-action-btn:hover {
+            color: var(--accent-ochre);
+            border-bottom-color: var(--accent-ochre);
+        }
+
+        /* --- Adaptabilidad de Pantalla --- */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; overflow-y: auto; height: auto; }
+            .sidebar-manifesto { width: 100%; height: auto; padding: 50px 30px; }
+            .kinetic-viewport { flex-direction: column; height: auto; }
+            .kinetic-column { width: 100%; height: 350px; border-right: none; border-bottom: 1px solid rgba(28, 29, 31, 0.06); padding: 40px 30px; }
+            .kinetic-column:not(:hover) .column-title { transform: none; white-space: normal; }
+            .kinetic-column:hover { flex: none; height: 420px; }
+            .column-content { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de Iluminación Dinámica de Fondo -->
+    <canvas id="ambient-glow"></canvas>
+
+    <!-- Panel de Autor / Identidad Profesional -->
+    <aside class="sidebar-manifesto">
+        <div class="brand-meta"></div>
+        <div class="manifesto-body">
+            <h1 class="manifesto-title">Da Gusto encontrar toda la información sobre tu negocio</h1>
+            <p class="manifesto-text">
+                Desarrollo para tí espacios web modernos y plataformas a medida con soluciones robustas creadas bajo altos estándares de rendimiento y elegante diseño.
+            </p>
+        </div>
+        <div class="brand-footer">© 2026 // PITRUFQUÉN, CHILE</div>
+    </aside>
+
+    <!-- Rejilla de Visualización Expandible -->
+    <main class="kinetic-viewport" id="viewportGrid">
+        <!-- Los datos se procesan e inyectan dinámicamente -->
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- OBRAS ACADÉMICAS Y PRODUCTOS DE SOFTWARE DE ALTO NIVEL ---
+            const portfolioData = [
+                {
+                    id: "01",
+                    title: "Restaurante",
+                    desc: "Web informativa de restaurante, moderna con diseño elegante y alto rendimiento.",
+                    url: "https://benitoordonez.github.io/ejemplo_restaurante/"
+                },
+                {
+                    id: "02",
+                    title: "Taller Mecánico",
+                    desc: "Web informativa de taller mecánico, moderna con diseño elegante y alto rendimiento.",
+                    url: "https://benitoordonez.github.io/ejemplo_mecanico/"
+                },
+                {
+                    id: "03",
+                    title: "Constructora",
+                    desc: "Web informativa de constructora, moderna con diseño elegante y alto rendimiento.",
+                    url: "https://benitoordonez.github.io/ejemplo_constructora/"
+                },
+                {
+                    id: "04",
+                    title: "Servicios Varios",
+                    desc: "Web informativa de servicios varios, moderna con diseño elegante y alto rendimiento.",
+                    url: "https://benitoordonez.github.io/ejemplo_informativa/"
+                }
+            ];
+
+            const gridContainer = document.getElementById('viewportGrid');
+
+            // Renderizado Limpio de la Rejilla Asimétrica
+            portfolioData.forEach(item => {
+                const column = document.createElement('section');
+                column.classList.add('kinetic-column');
+                column.innerHTML = `
+                    <div class="column-id">${item.id}</div>
+                    <div class="column-content">
+                        <h2 class="column-title">${item.title}</h2>
+                        <p class="column-description">${item.desc}</p>
+                    </div>
+                    <a href="${item.url}" class="column-action-btn">
+                        <span>Ver Proyecto</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                `;
+                gridContainer.appendChild(column);
+            });
+
+
+            // --- MOTOR DE LUZ AMBIENTAL (Canvas Organic Vignette) ---
+            const canvas = document.getElementById('ambient-glow');
+            const ctx = canvas.getContext('2d');
+
+            let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+            let glow = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Rastreo del puntero
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            // Bucle de renderizado para calcular el retraso elástico (Inercia Óptica)
+            function animateGlow() {
+                // Interpolación lineal matemática para suavizar el movimiento de la luz
+                glow.x += (mouse.x - glow.x) * 0.04;
+                glow.y += (mouse.y - glow.y) * 0.04;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Crear un gradiente radial sutil que simula iluminación fotográfica suave
+                const gradient = ctx.createRadialGradient(
+                    glow.x, glow.y, 10, 
+                    glow.x, glow.y, Math.min(canvas.width, canvas.height) * 0.6    
+                );
+
+                // Tonos champaña extremadamente translúcidos
+                gradient.addColorStop(0, 'rgba(243, 236, 227, 0.45)');
+                gradient.addColorStop(0.5, 'rgba(244, 243, 239, 0.1)');
+                gradient.addColorStop(1, 'rgba(244, 243, 239, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                requestAnimationFrame(animateGlow);
+            }
+            animateGlow();
+        });
+    </script>
+</body>
+</html>
